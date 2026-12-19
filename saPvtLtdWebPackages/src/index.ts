@@ -10,6 +10,8 @@ export type {SelectProps, SelectOption} from './Select.js';
 export {Select as Dropdown, SingleSelect as DropdownSelect} from './Select.js';
 
 export {MultiSelect, MultiSelectCheckbox} from './MultiSelect.js';
+/** Alias — MultiSelectDropdown is MultiSelect */
+export {MultiSelect as MultiSelectDropdown} from './MultiSelect.js';
 export type {
   MultiSelectProps,
   MultiSelectOption,
