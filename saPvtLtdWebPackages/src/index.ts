@@ -71,7 +71,7 @@ export {DatePicker} from './DatePicker.js';
 export type {DatePickerProps} from './DatePicker.js';
 
 export {Modal, Dialog} from './Modal.js';
-export type {ModalProps, DialogProps} from './Modal.js';
+export type {ModalProps, DialogProps, DialogSize} from './Modal.js';
 
 export {Drawer} from './Drawer.js';
 export type {DrawerProps, DrawerSide} from './Drawer.js';

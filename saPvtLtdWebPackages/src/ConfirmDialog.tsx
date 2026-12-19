@@ -54,6 +54,7 @@ export function ConfirmDialog({
         </span>
       }
       showClose={false}
+      size="sm"
       className={`hs-confirm hs-confirm--${type} ${className}`.trim()}
       style={style}
       testId={testId}
