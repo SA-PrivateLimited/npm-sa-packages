@@ -3,6 +3,8 @@ import {createPortal} from 'react-dom';
 import {Icon} from './Icon.js';
 import {useOverlayScrollLock} from './useMobileSheetOverlay.js';
 
+export type DialogSize = 'sm' | 'md' | 'lg';
+
 export interface ModalProps {
   open: boolean;
   onClose: () => void;
@@ -70,6 +72,8 @@ export interface DialogProps {
   className?: string;
   style?: CSSProperties;
   testId?: string;
+  /** sm 480px, md 640px, lg 760px. Defaults to md. */
+  size?: DialogSize;
 }
 
 export function Dialog({
@@ -82,12 +86,13 @@ export function Dialog({
   className = '',
   style,
   testId = 'hs-dialog',
+  size = 'md',
 }: DialogProps) {
   return (
     <Modal
       open={open}
       onClose={onClose}
-      className={className}
+      className={`hs-modal--${size} ${className}`.trim()}
       style={style}
       testId={testId}>
       <div className="hs-dialog">

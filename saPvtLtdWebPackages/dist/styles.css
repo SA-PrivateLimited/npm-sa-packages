@@ -259,6 +259,17 @@ html.hs-overlay-open body {
   color: var(--hs-text-secondary, #718096);
 }
 
+html.night-vision .hs-dd__chip,
+.night-vision .hs-dd__chip {
+  background: color-mix(in srgb, var(--hs-primary, #2563eb) 28%, #10202a);
+  color: #e8edf5;
+}
+
+html.night-vision .hs-dd__chip-x,
+.night-vision .hs-dd__chip-x {
+  color: #e8edf5;
+}
+
 .hs-dd__backdrop {
   display: none;
 }
@@ -1670,11 +1681,11 @@ textarea.hs-input {
 }
 
 .hs-modal {
-  width: min(100%, 480px);
+  width: min(100%, 640px);
   /* Subtract footer height from available modal space */
   max-height: min(
     calc(90dvh - var(--hs-footer-h, 0px) - env(safe-area-inset-top, 0px)),
-    640px
+    760px
   );
   /* Flex column so header stays pinned and body scrolls independently */
   display: flex;
@@ -1683,6 +1694,22 @@ textarea.hs-input {
   background: var(--hs-surface, #fff);
   border-radius: 16px;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+}
+
+.hs-modal.hs-modal--sm {
+  width: min(100%, 480px);
+}
+
+.hs-modal.hs-modal--md {
+  width: min(100%, 640px);
+}
+
+.hs-modal.hs-modal--lg {
+  width: min(100%, 760px);
+  max-height: min(
+    calc(92dvh - var(--hs-footer-h, 0px) - env(safe-area-inset-top, 0px)),
+    860px
+  );
 }
 
 .hs-dialog {

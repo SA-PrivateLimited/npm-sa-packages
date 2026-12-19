@@ -1,4 +1,5 @@
 import { type CSSProperties, type ReactNode } from 'react';
+export type DialogSize = 'sm' | 'md' | 'lg';
 export interface ModalProps {
     open: boolean;
     onClose: () => void;
@@ -22,6 +23,8 @@ export interface DialogProps {
     className?: string;
     style?: CSSProperties;
     testId?: string;
+    /** sm 480px, md 640px, lg 760px. Defaults to md. */
+    size?: DialogSize;
 }
-export declare function Dialog({ open, onClose, title, children, footer, showClose, className, style, testId, }: DialogProps): import("react").JSX.Element;
+export declare function Dialog({ open, onClose, title, children, footer, showClose, className, style, testId, size, }: DialogProps): import("react").JSX.Element;
 //# sourceMappingURL=Modal.d.ts.map
