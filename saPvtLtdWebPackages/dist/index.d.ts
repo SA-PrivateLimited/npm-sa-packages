@@ -7,6 +7,8 @@ export type { SelectProps, SelectOption } from './Select.js';
 /** Alias — Dropdown is Select */
 export { Select as Dropdown, SingleSelect as DropdownSelect } from './Select.js';
 export { MultiSelect, MultiSelectCheckbox } from './MultiSelect.js';
+/** Alias — MultiSelectDropdown is MultiSelect */
+export { MultiSelect as MultiSelectDropdown } from './MultiSelect.js';
 export type { MultiSelectProps, MultiSelectOption, MultiSelectVariant, } from './MultiSelect.js';
 export { TreeMultiSelect, TreeMultiSelectStrategy } from './TreeMultiSelect.js';
 export type { TreeMultiSelectProps, TreeSelectNode } from './TreeMultiSelect.js';

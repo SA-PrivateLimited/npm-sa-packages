@@ -4,6 +4,8 @@ export { Select, SingleSelect } from './Select.js';
 /** Alias — Dropdown is Select */
 export { Select as Dropdown, SingleSelect as DropdownSelect } from './Select.js';
 export { MultiSelect, MultiSelectCheckbox } from './MultiSelect.js';
+/** Alias — MultiSelectDropdown is MultiSelect */
+export { MultiSelect as MultiSelectDropdown } from './MultiSelect.js';
 export { TreeMultiSelect, TreeMultiSelectStrategy } from './TreeMultiSelect.js';
 export { Chip, Chips } from './Chip.js';
 export { Widget } from './Widget.js';

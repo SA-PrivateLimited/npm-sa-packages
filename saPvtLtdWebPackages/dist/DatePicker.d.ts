@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { type CSSProperties } from 'react';
 export interface DatePickerProps {
     value: string;
     onChange: (isoDate: string) => void;
@@ -11,7 +11,9 @@ export interface DatePickerProps {
     className?: string;
     style?: CSSProperties;
     testId?: string;
+    /** Show Clear for optional dates such as date of birth. */
+    allowClear?: boolean;
 }
-/** Controlled ISO date (`YYYY-MM-DD`) via native date input. */
-export declare function DatePicker({ value, onChange, label, error, min, max, disabled, className, style, testId, }: DatePickerProps): import("react").JSX.Element;
+/** Custom calendar date picker. Value is `YYYY-MM-DD`. */
+export declare function DatePicker({ value, onChange, label, error, min, max, disabled, placeholder, className, style, testId, allowClear, }: DatePickerProps): import("react").JSX.Element;
 //# sourceMappingURL=DatePicker.d.ts.map

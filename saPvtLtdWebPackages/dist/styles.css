@@ -474,7 +474,8 @@ html.hs-overlay-open body {
   textarea.hs-input,
   .hs-phone__input,
   .hs-search__input,
-  .hs-dd__trigger {
+  .hs-dd__trigger,
+  .hs-datepicker__trigger {
     font-size: 16px !important;
   }
 
@@ -691,7 +692,7 @@ button.hs-chip {
 }
 
 .hs-card--bordered {
-  border: 1px solid var(--hs-border, #e2e8f0);
+  border: 1px solid color-mix(in srgb, var(--hs-border, #e2e8f0) 28%, transparent);
 }
 
 .hs-card--pad-none {
@@ -734,7 +735,7 @@ button.hs-card {
   flex-direction: column;
   min-width: 0;
   background: var(--hs-surface, #fff);
-  border: 1px solid var(--hs-border, #e2e8f0);
+  border: 1px solid color-mix(in srgb, var(--hs-border, #e2e8f0) 28%, transparent);
   border-radius: 12px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04);
   overflow: hidden;
@@ -1457,18 +1458,192 @@ textarea.hs-input {
   gap: 6px;
 }
 
-.hs-datepicker__input {
-  min-height: 44px;
-  border: 1px solid var(--hs-border, #e2e8f0);
-  border-radius: 10px;
-  padding: 0 12px;
-  font-size: 15px;
-  background: var(--hs-surface, #fff);
-  color: var(--hs-text, #1a202c);
+.hs-datepicker__control {
+  position: relative;
+  width: 100%;
 }
 
-.hs-datepicker--error .hs-datepicker__input {
+.hs-datepicker__control.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hs-datepicker__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--hs-control-h-lg, 44px);
+  padding: 0 12px;
+  border: 1px solid var(--border, var(--hs-border, #e2e8f0));
+  border-radius: 10px;
+  background: var(--card, var(--hs-surface, #fff));
+  color: var(--text, var(--hs-text, #1a202c));
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hs-datepicker__control.is-open .hs-datepicker__trigger,
+.hs-datepicker__trigger:focus-visible {
+  border-color: var(--primary, var(--hs-primary, #3182ce));
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--primary, var(--hs-primary, #3182ce)) 20%, transparent);
+  outline: none;
+}
+
+.hs-datepicker__placeholder {
+  color: var(--textSecondary, var(--hs-text-secondary, #718096));
+}
+
+.hs-datepicker__icon {
+  color: var(--textSecondary, var(--hs-text-secondary, #718096));
+}
+
+.hs-datepicker--error .hs-datepicker__trigger {
   border-color: var(--hs-error, #e53e3e);
+}
+
+.hs-cal__desktop-overlay {
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.hs-cal {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border, var(--hs-border, #e2e8f0));
+  border-radius: 14px;
+  background: var(--card, var(--hs-surface, #fff));
+  color: var(--text, var(--hs-text, #1a202c));
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+.hs-cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hs-cal__head strong {
+  font-size: 0.95rem;
+}
+
+.hs-cal__nav,
+.hs-cal__today {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--border, var(--hs-border, #e2e8f0));
+  border-radius: 10px;
+  background: var(--card, var(--hs-surface, #fff));
+  color: var(--text, var(--hs-text, #1a202c));
+  cursor: pointer;
+}
+
+.hs-cal__week,
+.hs-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.hs-cal__week {
+  margin-bottom: 6px;
+  color: var(--textSecondary, var(--hs-text-secondary, #718096));
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hs-cal__day,
+.hs-cal__empty {
+  min-height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.hs-cal__day {
+  cursor: pointer;
+}
+
+.hs-cal__day:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary, var(--hs-primary, #3182ce)) 12%, var(--card, var(--hs-surface, #fff)));
+}
+
+.hs-cal__day.is-today {
+  box-shadow: inset 0 0 0 1px var(--primary, #0b6e4f);
+}
+
+.hs-cal__day.is-selected {
+  background: var(--primary, #0b6e4f);
+  color: #fff;
+  font-weight: 700;
+}
+
+.hs-cal__day:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.hs-cal__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.hs-cal__today {
+  padding: 0 12px;
+  font-weight: 650;
+}
+
+.hs-cal__mobile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+}
+
+.hs-cal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.hs-cal__sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 12px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-radius: 16px 16px 0 0;
+  background: var(--card, var(--hs-surface, #fff));
+}
+
+.hs-cal__sheet .hs-cal {
+  border: 0;
+  box-shadow: none;
+  padding: 8px 4px 0;
+}
+
+.hs-cal__handle {
+  width: 36px;
+  height: 4px;
+  margin: 4px auto 8px;
+  border-radius: 999px;
+  background: var(--border, #e2e8f0);
 }
 
 /*
@@ -1674,6 +1849,43 @@ textarea.hs-input {
   font-size: 15px;
   line-height: 1.45;
   color: var(--hs-text-secondary, #718096);
+}
+
+.hs-confirm__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  width: 100%;
+}
+
+.hs-confirm__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+}
+
+.hs-confirm__icon--danger {
+  background: color-mix(in srgb, var(--hs-error, #e53e3e) 18%, transparent);
+  color: var(--hs-error, #e53e3e);
+}
+
+.hs-confirm__icon--warning {
+  background: color-mix(in srgb, var(--hs-warning, #dd6b20) 18%, transparent);
+  color: var(--hs-warning, #dd6b20);
+}
+
+.hs-confirm__icon--success {
+  background: color-mix(in srgb, var(--hs-success, #38a169) 18%, transparent);
+  color: var(--hs-success, #38a169);
+}
+
+.hs-confirm__icon--info {
+  background: color-mix(in srgb, var(--hs-primary, #3182ce) 18%, transparent);
+  color: var(--hs-primary, #3182ce);
 }
 
 .hs-loader {
