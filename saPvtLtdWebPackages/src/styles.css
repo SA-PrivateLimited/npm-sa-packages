@@ -1542,8 +1542,36 @@ textarea.hs-input {
   margin-bottom: 10px;
 }
 
-.hs-cal__head strong {
-  font-size: 0.95rem;
+.hs-cal__period {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.hs-cal__month,
+.hs-cal__year {
+  min-height: 36px;
+  border: 1px solid var(--border, var(--hs-border, #e2e8f0));
+  border-radius: 10px;
+  background: var(--card, var(--hs-surface, #fff));
+  color: var(--text, var(--hs-text, #1a202c));
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  padding: 0 8px;
+}
+
+.hs-cal__month {
+  flex: 1;
+  min-width: 0;
+}
+
+.hs-cal__year {
+  width: 5.6rem;
+  flex-shrink: 0;
 }
 
 .hs-cal__nav,
