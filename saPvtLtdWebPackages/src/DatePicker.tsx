@@ -30,6 +30,20 @@ export interface DatePickerProps {
 }
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
 
 function parseIso(iso: string): {year: number; month: number; day: number} | null {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
@@ -66,6 +80,28 @@ function todayIso(): string {
 function isOutOfRange(iso: string, min?: string, max?: string): boolean {
   if (min && iso < min) return true;
   if (max && iso > max) return true;
+  return false;
+}
+
+function yearBounds(min?: string, max?: string): {start: number; end: number} {
+  const currentYear = new Date().getFullYear();
+  const minYear = parseIso(min || '')?.year;
+  const maxYear = parseIso(max || '')?.year;
+  const start = minYear ?? 1920;
+  const end = maxYear ?? currentYear + 10;
+  return start <= end ? {start, end} : {start: end, end: start};
+}
+
+function monthHasSelectableDay(
+  year: number,
+  month: number,
+  min?: string,
+  max?: string,
+): boolean {
+  const count = daysInMonth(year, month);
+  for (let day = 1; day <= count; day += 1) {
+    if (!isOutOfRange(toIso(year, month, day), min, max)) return true;
+  }
   return false;
 }
 
@@ -113,7 +149,7 @@ export function DatePicker({
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const gap = 6;
-      const panelH = 360;
+      const panelH = 380;
       const width = Math.min(328, window.innerWidth - 16);
       const left = Math.min(Math.max(8, rect.left), window.innerWidth - width - 8);
       const spaceBelow = window.innerHeight - rect.bottom - gap - 8;
@@ -148,6 +184,9 @@ export function DatePicker({
       if (rootRef.current?.contains(target) || overlayRef.current?.contains(target)) {
         return;
       }
+      if (overlayRef.current?.contains(document.activeElement)) {
+        return;
+      }
       setOpen(false);
     };
     window.addEventListener('keydown', onKey);
@@ -173,15 +212,21 @@ export function DatePicker({
     return [...blanks, ...days];
   }, [viewMonth, viewYear]);
 
-  const monthLabel = new Date(viewYear, viewMonth - 1, 1).toLocaleDateString('en-IN', {
-    month: 'long',
-    year: 'numeric',
-  });
+  const years = useMemo(() => {
+    const {start, end} = yearBounds(min, max);
+    const list: number[] = [];
+    for (let year = end; year >= start; year -= 1) list.push(year);
+    return list;
+  }, [min, max]);
+
+  const setPeriod = (year: number, month: number) => {
+    setViewYear(year);
+    setViewMonth(month);
+  };
 
   const shiftMonth = (delta: number) => {
     const next = new Date(viewYear, viewMonth - 1 + delta, 1);
-    setViewYear(next.getFullYear());
-    setViewMonth(next.getMonth() + 1);
+    setPeriod(next.getFullYear(), next.getMonth() + 1);
   };
 
   const choose = (iso: string) => {
@@ -208,7 +253,46 @@ export function DatePicker({
           onClick={() => shiftMonth(-1)}>
           <Icon name="chevron_left" size={20} />
         </button>
-        <strong>{monthLabel}</strong>
+        <div className="hs-cal__period">
+          <select
+            className="hs-cal__month"
+            aria-label="Month"
+            value={viewMonth}
+            onChange={(event) => setPeriod(viewYear, Number(event.target.value))}>
+            {MONTHS.map((name, index) => {
+              const month = index + 1;
+              return (
+                <option
+                  key={name}
+                  value={month}
+                  disabled={!monthHasSelectableDay(viewYear, month, min, max)}>
+                  {name}
+                </option>
+              );
+            })}
+          </select>
+          <select
+            className="hs-cal__year"
+            aria-label="Year"
+            value={viewYear}
+            onChange={(event) => {
+              const year = Number(event.target.value);
+              let month = viewMonth;
+              if (!monthHasSelectableDay(year, month, min, max)) {
+                const nextMonth = MONTHS.findIndex((_, index) =>
+                  monthHasSelectableDay(year, index + 1, min, max),
+                );
+                if (nextMonth >= 0) month = nextMonth + 1;
+              }
+              setPeriod(year, month);
+            }}>
+            {years.map((year) => (
+              <option key={year} value={year}>
+                {year}
+              </option>
+            ))}
+          </select>
+        </div>
         <button
           type="button"
           className="hs-cal__nav"
